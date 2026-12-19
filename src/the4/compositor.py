@@ -178,29 +178,50 @@ def render_shot_frame(
     loc_obj = cast.locations.get(timing.location)
     loc_name = loc_obj.display_name if loc_obj else timing.location
     top_pad = 42 if not vertical else 88
-    title_font = _load_font(28 if not vertical else 34, bold=True)
-    sub_font = _load_font(22 if not vertical else 26, bold=False)
 
     draw.rounded_rectangle(
-        [48, top_pad, width - 48, top_pad + (76 if not vertical else 96)],
+        [48, top_pad, width - 48, top_pad + (76 if not vertical else 108)],
         radius=18,
         fill=(15, 23, 42),
         outline=accent_rgb,
         width=2,
     )
-    draw.text(
-        (78, top_pad + (22 if not vertical else 26)),
-        f"THE4(FOUR)  •  EP {script.episode:02d}: {script.title.upper()}",
-        fill=(248, 250, 252),
-        font=title_font,
-    )
-    draw.text(
-        (width - 78, top_pad + (26 if not vertical else 30)),
-        loc_name,
-        fill=(148, 163, 184),
-        font=sub_font,
-        anchor="ra",
-    )
+    if vertical:
+        v_title_font = _load_font(28, bold=True)
+        v_sub_font = _load_font(22, bold=False)
+        ep_label = f"THE4(FOUR) • EP {script.episode:02d}: {script.title.upper()}"
+        if len(ep_label) > 38:
+            ep_label = f"THE4(FOUR) • EP {script.episode:02d} • {script.title.upper()[:22]}..."
+        draw.text(
+            (width // 2, top_pad + 34),
+            ep_label,
+            fill=(248, 250, 252),
+            font=v_title_font,
+            anchor="mm",
+        )
+        draw.text(
+            (width // 2, top_pad + 76),
+            loc_name,
+            fill=(148, 163, 184),
+            font=v_sub_font,
+            anchor="mm",
+        )
+    else:
+        title_font = _load_font(28, bold=True)
+        sub_font = _load_font(22, bold=False)
+        draw.text(
+            (78, top_pad + 22),
+            f"THE4(FOUR)  •  EP {script.episode:02d}: {script.title.upper()}",
+            fill=(248, 250, 252),
+            font=title_font,
+        )
+        draw.text(
+            (width - 78, top_pad + 26),
+            loc_name,
+            fill=(148, 163, 184),
+            font=sub_font,
+            anchor="ra",
+        )
 
     if hook_banner:
         hook_font = _load_font(42, bold=True)
