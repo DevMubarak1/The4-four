@@ -68,3 +68,9 @@ The4(four)/
 - [Open-Source Stack](docs/OPEN_SOURCE_STACK.md) — Local (4 GB VRAM + CPU) vs. Cloud GPU open-source tools
 - [Production SOP](docs/PRODUCTION_SOP.md) — 7-day buffer and weekly batching schedule
 - [Platform Playbook](docs/PLATFORM_PLAYBOOK.md) — YouTube, Facebook, and TikTok posting & AI-disclosure checklist
+- [Social Media Setup Kit](docs/SOCIAL_MEDIA_SETUP.md) — Copy-paste bio, handles, and upload specs for YouTube, Facebook & TikTok
+
+## Regenerate Branding & Animated Intro
+```powershell
+.\.venv\Scripts\the4.exe build-branding
+```

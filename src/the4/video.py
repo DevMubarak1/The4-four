@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 from dataclasses import dataclass
@@ -28,6 +29,27 @@ class BuildArtifacts:
     thumbnail_png: Path
     captions_16x9_ass: Path
     encoder_used: str
+    intro_inserted_sec: float = 0.0
+    intro_split_sec: float = 0.0
+
+
+def probe_media_duration_sec(path: Path) -> float:
+    res = subprocess.run(
+        [
+            "ffprobe",
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "json",
+            str(path),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return float(json.loads(res.stdout)["format"]["duration"])
 
 
 def _pick_video_encoder(preferred: str = "auto") -> str:
@@ -213,6 +235,10 @@ def _concat_and_mux(
             "aac",
             "-b:a",
             "192k",
+            "-ac",
+            "2",
+            "-ar",
+            "48000",
             "-movflags",
             "+faststart",
             "-shortest",
@@ -227,6 +253,51 @@ def _concat_and_mux(
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
+    return out_mp4
+
+
+def _concat_av_parts(
+    parts: list[Path],
+    out_mp4: Path,
+    encoder: str,
+    crf: int,
+    preset: str,
+    fps: int,
+    width: int,
+    height: int,
+) -> Path:
+    """Concatenate rendered A/V MP4 parts (e.g., Cold Open + Animated Intro + Body) cleanly."""
+    enc_flags = _encoder_flags(encoder, crf=crf, preset=preset)
+    cmd = ["ffmpeg", "-y"]
+    filter_inputs: list[str] = []
+    for idx, p in enumerate(parts):
+        cmd.extend(["-i", str(p)])
+        filter_inputs.append(
+            f"[{idx}:v]scale={width}:{height}:force_original_aspect_ratio=decrease,"
+            f"pad={width}:{height}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={fps},format=yuv420p[v{idx}];"
+            f"[{idx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[a{idx}];"
+        )
+    streams = "".join(f"[v{i}][a{i}]" for i in range(len(parts)))
+    filter_complex = "".join(filter_inputs) + f"{streams}concat=n={len(parts)}:v=1:a=1[vout][aout]"
+    cmd.extend(
+        [
+            "-filter_complex",
+            filter_complex,
+            "-map",
+            "[vout]",
+            "-map",
+            "[aout]",
+            *enc_flags,
+            "-c:a",
+            "aac",
+            "-b:a",
+            "192k",
+            "-movflags",
+            "+faststart",
+            str(out_mp4),
+        ]
+    )
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return out_mp4
 
 
@@ -260,7 +331,7 @@ def build_episode_videos(
         else None
     )
 
-    # 1. Build 16:9 horizontal master (YouTube + Facebook)
+    # 1. Build 16:9 horizontal master (YouTube + Facebook), stitching animated intro if present
     h_cfg = series_cfg.video.horizontal
     ass_16x9 = build_ass_subtitles(
         timings=audio_result.timings,
@@ -301,19 +372,120 @@ def build_episode_videos(
         )
 
     master_16x9 = out_dir / f"{script.episode_id}_youtube_fb_16x9.mp4"
-    _concat_and_mux(
-        segments=seg_16x9,
-        audio_wav=audio_result.dialogue_wav,
-        ass_path=ass_16x9,
-        out_mp4=master_16x9,
-        repo_root=repo,
-        encoder=encoder,
-        crf=h_cfg.crf,
-        preset=h_cfg.preset,
-        loudnorm_i=series_cfg.audio.loudnorm_target_i,
-        bgm_path=bgm_path,
-        bgm_volume_db=series_cfg.audio.bgm_volume_db,
-    )
+    intro_16x9 = repo / "assets" / "branding" / "intro_16x9.mp4"
+    intro_inserted_sec = 0.0
+    intro_split_sec = 0.0
+
+    if intro_16x9.exists() and len(timings) > 0:
+        intro_inserted_sec = probe_media_duration_sec(intro_16x9)
+        first_scene_id = script.scenes[0].id
+        split_idx = next(
+            (i for i, t in enumerate(timings) if t.scene_id != first_scene_id),
+            len(timings),
+        )
+        if 0 < split_idx < len(timings):
+            intro_split_sec = timings[split_idx].start_sec
+            ass_p1 = build_ass_subtitles(
+                timings=timings[:split_idx],
+                out_ass=temp_dir / "h" / "part1.ass",
+                play_res_x=h_cfg.width,
+                play_res_y=h_cfg.height,
+                style=series_cfg.video.caption_style,
+                repo_root=repo,
+                vertical=False,
+                whisper_words=whisper_words,
+            )
+            ass_p2 = build_ass_subtitles(
+                timings=timings[split_idx:],
+                out_ass=temp_dir / "h" / "part2.ass",
+                play_res_x=h_cfg.width,
+                play_res_y=h_cfg.height,
+                style=series_cfg.video.caption_style,
+                repo_root=repo,
+                vertical=False,
+                time_offset_sec=intro_split_sec,
+                whisper_words=whisper_words,
+            )
+            part1_mp4 = temp_dir / "h" / "part1_cold_open.mp4"
+            part2_mp4 = temp_dir / "h" / "part2_body.mp4"
+            _concat_and_mux(
+                segments=seg_16x9[:split_idx],
+                audio_wav=audio_result.dialogue_wav,
+                ass_path=ass_p1,
+                out_mp4=part1_mp4,
+                repo_root=repo,
+                encoder=encoder,
+                crf=h_cfg.crf,
+                preset=h_cfg.preset,
+                loudnorm_i=series_cfg.audio.loudnorm_target_i,
+                bgm_path=bgm_path,
+                bgm_volume_db=series_cfg.audio.bgm_volume_db,
+                audio_start_sec=0.0,
+                audio_duration_sec=intro_split_sec,
+            )
+            _concat_and_mux(
+                segments=seg_16x9[split_idx:],
+                audio_wav=audio_result.dialogue_wav,
+                ass_path=ass_p2,
+                out_mp4=part2_mp4,
+                repo_root=repo,
+                encoder=encoder,
+                crf=h_cfg.crf,
+                preset=h_cfg.preset,
+                loudnorm_i=series_cfg.audio.loudnorm_target_i,
+                bgm_path=bgm_path,
+                bgm_volume_db=series_cfg.audio.bgm_volume_db,
+                audio_start_sec=intro_split_sec,
+            )
+            _concat_av_parts(
+                parts=[part1_mp4, intro_16x9, part2_mp4],
+                out_mp4=master_16x9,
+                encoder=encoder,
+                crf=h_cfg.crf,
+                preset=h_cfg.preset,
+                fps=series_cfg.video.fps,
+                width=h_cfg.width,
+                height=h_cfg.height,
+            )
+        else:
+            body_mp4 = temp_dir / "h" / "body.mp4"
+            _concat_and_mux(
+                segments=seg_16x9,
+                audio_wav=audio_result.dialogue_wav,
+                ass_path=ass_16x9,
+                out_mp4=body_mp4,
+                repo_root=repo,
+                encoder=encoder,
+                crf=h_cfg.crf,
+                preset=h_cfg.preset,
+                loudnorm_i=series_cfg.audio.loudnorm_target_i,
+                bgm_path=bgm_path,
+                bgm_volume_db=series_cfg.audio.bgm_volume_db,
+            )
+            _concat_av_parts(
+                parts=[intro_16x9, body_mp4],
+                out_mp4=master_16x9,
+                encoder=encoder,
+                crf=h_cfg.crf,
+                preset=h_cfg.preset,
+                fps=series_cfg.video.fps,
+                width=h_cfg.width,
+                height=h_cfg.height,
+            )
+    else:
+        _concat_and_mux(
+            segments=seg_16x9,
+            audio_wav=audio_result.dialogue_wav,
+            ass_path=ass_16x9,
+            out_mp4=master_16x9,
+            repo_root=repo,
+            encoder=encoder,
+            crf=h_cfg.crf,
+            preset=h_cfg.preset,
+            loudnorm_i=series_cfg.audio.loudnorm_target_i,
+            bgm_path=bgm_path,
+            bgm_volume_db=series_cfg.audio.bgm_volume_db,
+        )
 
     # 2. Build 9:16 vertical clips (TikTok, YT Shorts, FB Reels)
     v_cfg = series_cfg.video.vertical
@@ -393,4 +565,6 @@ def build_episode_videos(
         thumbnail_png=thumb_png,
         captions_16x9_ass=ass_16x9,
         encoder_used=encoder,
+        intro_inserted_sec=intro_inserted_sec,
+        intro_split_sec=intro_split_sec,
     )

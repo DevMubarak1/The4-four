@@ -6,6 +6,7 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
+from .branding import generate_animated_intro, generate_social_branding_assets
 from .config import EpisodeScript, find_repo_root, load_episode_script, load_series_config
 from .metadata import generate_platform_metadata
 from .script_tools import export_prompt_pack, scaffold_episode, validate_episode
@@ -23,14 +24,26 @@ console = Console()
 def _extract_scene_timestamps(
     script: EpisodeScript,
     audio_result: AudioRenderResult,
+    intro_inserted_sec: float = 0.0,
+    intro_split_sec: float = 0.0,
 ) -> list[tuple[str, float]]:
     seen_scenes: set[str] = set()
     scene_beats = {s.id: (s.beat or s.location) for s in script.scenes}
     chapters: list[tuple[str, float]] = []
+    added_intro = False
     for t in audio_result.timings:
         if t.scene_id not in seen_scenes:
             seen_scenes.add(t.scene_id)
-            chapters.append((scene_beats.get(t.scene_id, t.scene_id), t.start_sec))
+            ts = t.start_sec
+            if intro_inserted_sec > 0:
+                if intro_split_sec > 0 and ts >= intro_split_sec and not added_intro:
+                    chapters.append(("The4(four) Intro", intro_split_sec))
+                    added_intro = True
+                if intro_split_sec == 0 or ts >= intro_split_sec:
+                    ts += intro_inserted_sec
+            chapters.append((scene_beats.get(t.scene_id, t.scene_id), ts))
+    if intro_inserted_sec > 0 and intro_split_sec == 0:
+        chapters.insert(0, ("The4(four) Intro", 0.0))
     return chapters
 
 
@@ -116,7 +129,12 @@ def cmd_build(
     )
     meta_dir = generate_platform_metadata(
         episode_ref=episode,
-        scene_timestamps=_extract_scene_timestamps(script, audio_result),
+        scene_timestamps=_extract_scene_timestamps(
+            script,
+            audio_result,
+            intro_inserted_sec=artifacts.intro_inserted_sec,
+            intro_split_sec=artifacts.intro_split_sec,
+        ),
         root=repo,
     )
     console.print(f"[green]16:9 Master ({artifacts.encoder_used}):[/green] {artifacts.master_16x9}")
@@ -155,7 +173,12 @@ def cmd_produce(
     )
     meta_dir = generate_platform_metadata(
         episode_ref=episode,
-        scene_timestamps=_extract_scene_timestamps(script, audio_result),
+        scene_timestamps=_extract_scene_timestamps(
+            script,
+            audio_result,
+            intro_inserted_sec=artifacts.intro_inserted_sec,
+            intro_split_sec=artifacts.intro_split_sec,
+        ),
         root=repo,
     )
     console.print(
@@ -167,6 +190,21 @@ def cmd_produce(
     console.print(f"  Thumbnail   : {artifacts.thumbnail_png}")
     console.print(f"  Prompt Pack : {prompts_path}")
     console.print(f"  Metadata    : {meta_dir}")
+
+
+@app.command("build-branding")
+def cmd_build_branding(
+    encoder: str = typer.Option("auto", "--encoder", help="auto | h264_nvenc | libx264"),
+    duration: float = typer.Option(3.2, "--duration", help="Animated intro length in seconds"),
+) -> None:
+    """Build social profile/banner crops and animated 16:9 + 9:16 logo intro videos."""
+    from .video import _pick_video_encoder
+
+    social = generate_social_branding_assets()
+    enc = _pick_video_encoder(encoder)
+    intro = generate_animated_intro(duration_sec=duration, encoder=enc)
+    for k, p in {**social, **intro}.items():
+        console.print(f"[green]{k}:[/green] {p}")
 
 
 @app.command("status")
