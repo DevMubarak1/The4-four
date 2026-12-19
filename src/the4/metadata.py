@@ -63,6 +63,37 @@ def generate_platform_metadata(
     ).strip()
     (meta_dir / "youtube.txt").write_text(yt_body + "\n", encoding="utf-8")
 
+    # 1.5 YouTube Shorts (Clip 1 funneling back to the full episode)
+    shorts_sections: list[str] = [
+        "AI DISCLOSURE: YES (Check 'Altered or synthetic content' in YouTube Studio)",
+        f"RELATED VIDEO: Link to Full Episode {script.episode:02d} ('{script.title}')",
+        "RECOMMENDED SCHEDULE: Same day at 2:00 PM WAT (5 hours after 9:00 AM full episode)",
+        "",
+    ]
+    for idx, clip in enumerate(script.clips, start=1):
+        short_title = f"{clip.hook_caption} #Shorts #The4Four #AIComedy"
+        if len(short_title) > 95:
+            short_title = f"{clip.title} #Shorts #The4Four"
+        tag_label = "PRIMARY SHORT" if idx == 1 else f"BONUS SHORT {idx}"
+        shorts_sections.extend(
+            [
+                f"=== {tag_label} ({clip.id.upper()}): {clip.title} ===",
+                f"FILE: {script.episode_id}_{clip.id}_9x16.mp4",
+                f"TITLE: {short_title}",
+                (
+                    f"DESCRIPTION: Full Episode {script.episode:02d} ('{script.title}') is live "
+                    f"on The4(four)! Watch the full episode via the Related Video link.\n\n"
+                    f"#Shorts #The4Four #AIComedy #AnimatedSitcom"
+                ),
+                (
+                    f"PINNED COMMENT: Watch Full Episode {script.episode:02d} right now on "
+                    "our channel -> 'The4(four)'!"
+                ),
+                "",
+            ]
+        )
+    (meta_dir / "youtube_shorts.txt").write_text("\n".join(shorts_sections), encoding="utf-8")
+
     # 2. Facebook
     fb_tags = " ".join(dict.fromkeys([*script.tags, *fb_cfg.get("default_hashtags", [])]))
     fb_body = "\n".join(

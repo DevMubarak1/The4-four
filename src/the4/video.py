@@ -110,7 +110,10 @@ def _render_segment_mp4(
 ) -> Path:
     shot_kind, shot_path = resolve_shot_media(ep_dir, repo_root, timing)
     out_seg.parent.mkdir(parents=True, exist_ok=True)
-    enc_flags = _encoder_flags(encoder, crf=crf, preset=preset)
+    # Intermediate segments are re-encoded in _concat_and_mux; keep them fast and near-lossless.
+    seg_preset = "ultrafast" if encoder == "libx264" else preset
+    seg_crf = min(crf, 14)
+    enc_flags = _encoder_flags(encoder, crf=seg_crf, preset=seg_preset)
     scale_vf = (
         f"scale={width}:{height}:force_original_aspect_ratio=increase,"
         f"crop={width}:{height},setsar=1,fps={fps},format=yuv420p"
@@ -415,8 +418,8 @@ def build_episode_videos(
                 out_mp4=part1_mp4,
                 repo_root=repo,
                 encoder=encoder,
-                crf=h_cfg.crf,
-                preset=h_cfg.preset,
+                crf=min(h_cfg.crf, 14),
+                preset="ultrafast" if encoder == "libx264" else h_cfg.preset,
                 loudnorm_i=series_cfg.audio.loudnorm_target_i,
                 bgm_path=bgm_path,
                 bgm_volume_db=series_cfg.audio.bgm_volume_db,
@@ -430,8 +433,8 @@ def build_episode_videos(
                 out_mp4=part2_mp4,
                 repo_root=repo,
                 encoder=encoder,
-                crf=h_cfg.crf,
-                preset=h_cfg.preset,
+                crf=min(h_cfg.crf, 14),
+                preset="ultrafast" if encoder == "libx264" else h_cfg.preset,
                 loudnorm_i=series_cfg.audio.loudnorm_target_i,
                 bgm_path=bgm_path,
                 bgm_volume_db=series_cfg.audio.bgm_volume_db,

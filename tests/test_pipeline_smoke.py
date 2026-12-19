@@ -103,5 +103,6 @@ def test_end_to_end_smoke_render(tmp_path: Path) -> None:
         root=tmp_path,
     )
     assert (meta_dir / "youtube.txt").exists()
+    assert (meta_dir / "youtube_shorts.txt").exists()
     assert (meta_dir / "facebook.txt").exists()
     assert (meta_dir / "tiktok_clips.txt").exists()
