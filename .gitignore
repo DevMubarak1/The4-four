@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Large AI Model Weights (downloaded via scripts/setup_kokoro.ps1 or ComfyUI)
+models/*.onnx
+models/*.bin
+models/*.safetensors
+models/*.gguf
+models/*.ckpt
+models/*.pt
+models/*.pth
+
+# Rendered Episodes, Clips & Temp Audio/Video Outputs
+episodes/*/out/
+episodes/*/audio/
+episodes/*/temp/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.flac
+!assets/audio/README.md
+
+# OS / Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

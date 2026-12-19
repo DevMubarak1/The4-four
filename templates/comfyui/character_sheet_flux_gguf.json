@@ -1,0 +1,25 @@
+{
+  "_meta": {
+    "purpose": "4GB VRAM ComfyUI blueprint for FLUX.1-schnell GGUF (or SDXL-Lightning fallback) character & set sheets",
+    "launch_flags": "python main.py --lowvram --preview-method auto",
+    "required_custom_nodes": [
+      "ComfyUI-GGUF (city96)",
+      "Tiled VAE / Tiled Diffusion (optional for >768px)"
+    ],
+    "models": {
+      "unet_gguf": "flux1-schnell-Q4_K_S.gguf -> ComfyUI/models/diffusion_models/",
+      "clip_l": "clip_l.safetensors -> ComfyUI/models/text_encoders/",
+      "t5xxl_gguf": "t5-v1_1-xxl-encoder-Q4_K_M.gguf -> ComfyUI/models/text_encoders/",
+      "vae": "ae.safetensors -> ComfyUI/models/vae/"
+    },
+    "recommended_resolution": "768x768 for character turnarounds, 960x544 -> 2x upscale for 16:9 sets"
+  },
+  "prompt_template": {
+    "positive": "{{character_visual_prompt}}, neutral grey studio backdrop, front view and 3/4 view turnaround, consistent face and outfit",
+    "negative": "photorealistic skin pores, blurry, extra fingers, distorted glasses, watermark, text",
+    "steps": 4,
+    "cfg": 1.0,
+    "sampler": "euler",
+    "scheduler": "simple"
+  }
+}

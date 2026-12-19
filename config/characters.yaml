@@ -1,0 +1,95 @@
+characters:
+  mubz:
+    display_name: "Mubz"
+    role: "The Schemer"
+    archetype: "Overconfident idea-guy who always kicks off a questionable daily plan"
+    accent_color: "#2563EB"
+    secondary_color: "#93C5FD"
+    badge: "THE SCHEMER"
+    visual_prompt: >-
+      stylized 3D animated sitcom character, young Black male tech creator in his mid-20s,
+      wearing a cobalt-blue oversized hoodie, rectangular black glasses, fade haircut,
+      confident smirk, expressive eyebrows, clean studio lighting, consistent character sheet
+    tts:
+      kokoro_voice: "am_puck"
+      speed: 1.07
+      lang: "en-us"
+      synth_pitch_hz: 165
+
+  kael:
+    display_name: "Kael"
+    role: "The Skeptic"
+    archetype: "Deadpan realist who spots every flaw in 3 seconds and gets dragged in anyway"
+    accent_color: "#475569"
+    secondary_color: "#CBD5E1"
+    badge: "THE SKEPTIC"
+    visual_prompt: >-
+      stylized 3D animated sitcom character, lean male in his mid-20s,
+      wearing a charcoal-grey turtleneck, thin round wire-frame glasses, neat curls,
+      unimpressed raised eyebrow, tired deadpan expression, clean studio lighting, consistent character sheet
+    tts:
+      kokoro_voice: "bm_george"
+      speed: 0.96
+      lang: "en-gb"
+      synth_pitch_hz: 120
+
+  zuri:
+    display_name: "Zuri"
+    role: "The Fixer"
+    archetype: "Sharp strategist who roasts everyone cleanly and quietly profits from the chaos"
+    accent_color: "#DC2626"
+    secondary_color: "#FCA5A5"
+    badge: "THE FIXER"
+    visual_prompt: >-
+      stylized 3D animated sitcom character, sharp young woman in her mid-20s,
+      wearing a crimson cropped bomber jacket over a black tee, sleek bob haircut,
+      silver wireless headphones resting around her neck, knowing half-smile, clean studio lighting, consistent character sheet
+    tts:
+      kokoro_voice: "af_heart"
+      speed: 1.04
+      lang: "en-us"
+      synth_pitch_hz: 225
+
+  bode:
+    display_name: "Bode"
+    role: "The Wildcard"
+    archetype: "Chaotic optimist who takes instructions literally and escalates every problem 10x"
+    accent_color: "#D97706"
+    secondary_color: "#FDE68A"
+    badge: "THE WILDCARD"
+    visual_prompt: >-
+      stylized 3D animated sitcom character, energetic young male in his early 20s,
+      wearing a bright mustard puffer vest over a white tee and a corduroy bucket hat,
+      wide expressive eyes, chaotic grin, clean studio lighting, consistent character sheet
+    tts:
+      kokoro_voice: "am_fenrir"
+      speed: 1.10
+      lang: "en-us"
+      synth_pitch_hz: 190
+
+locations:
+  midnight_hq_living_room:
+    display_name: "Midnight HQ — Living Room"
+    visual_prompt: >-
+      cozy cluttered modern apartment living room at night, glowing blue neon '4' wall sign,
+      whiteboard covered in chaotic startup diagrams, sectional couch, warm lamp light,
+      stylized 3D animation background, wide 16:9 shot
+
+  midnight_hq_desk:
+    display_name: "Midnight HQ — Creator Desk"
+    visual_prompt: >-
+      glowing dual-monitor creator desk setup in a cozy apartment corner, ring light,
+      mechanical keyboard, half-empty iced coffee cups, sticky notes everywhere,
+      stylized 3D animation background, wide 16:9 shot
+
+  corner_cafe:
+    display_name: "Corner Cafe"
+    visual_prompt: >-
+      trendy neighborhood coffee shop booth by a rain-streaked window, warm amber pendant lights,
+      espresso machine blurred in background, stylized 3D animation background, wide 16:9 shot
+
+  rooftop_night:
+    display_name: "Apartment Rooftop (Night)"
+    visual_prompt: >-
+      urban apartment rooftop terrace at night, string lights overhead, glowing city skyline in distance,
+      plastic lawn chairs and a milk crate table, stylized 3D animation background, wide 16:9 shot

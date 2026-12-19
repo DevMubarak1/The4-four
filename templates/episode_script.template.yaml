@@ -1,0 +1,53 @@
+episode: 0
+episode_id: "ep000"
+title: "Episode Title Goes Here"
+hook_title: "Punchy Curiosity Title Under 60 Chars"
+logline: "One-sentence summary of today's Midnight HQ disaster."
+thumbnail_text: "3-WORD HOOK"
+tomorrow_tease: "One-line teaser for tomorrow's episode."
+tags:
+  - "#The4Four"
+  - "#AIComedy"
+  - "#AnimatedSitcom"
+
+clips:
+  - id: "clip_01"
+    title: "TikTok Hook Clip"
+    hook_caption: "He really thought this would work..."
+    line_ids:
+      - "sc01_l01"
+      - "sc01_l02"
+      - "sc01_l03"
+      - "sc01_l04"
+
+scenes:
+  - id: "sc01"
+    location: "midnight_hq_living_room"
+    beat: "Cold Open Hook"
+    action: "Mubz stands by the whiteboard holding a suspicious marker."
+    visual_prompt: "wide shot of cozy neon-lit apartment living room, four roommates arguing around a whiteboard"
+    lines:
+      - id: "sc01_l01"
+        speaker: "mubz"
+        emotion: "hyped"
+        text: "Hear me out. Today we solve rent forever in under four hours."
+        shot_id: "sc01_s01"
+        pause_after_ms: 140
+      - id: "sc01_l02"
+        speaker: "kael"
+        emotion: "deadpan"
+        text: "Every sentence you start with 'hear me out' ends with us losing electricity."
+        shot_id: "sc01_s02"
+        pause_after_ms: 140
+      - id: "sc01_l03"
+        speaker: "zuri"
+        emotion: "amused"
+        text: "Last time you said four hours, Bode ended up in a group chat with the city mayor."
+        shot_id: "sc01_s03"
+        pause_after_ms: 140
+      - id: "sc01_l04"
+        speaker: "bode"
+        emotion: "cheerful"
+        text: "He still reacts with a thumbs-up to my memes, by the way."
+        shot_id: "sc01_s04"
+        pause_after_ms: 280

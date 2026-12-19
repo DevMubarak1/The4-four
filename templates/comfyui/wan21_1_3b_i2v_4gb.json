@@ -1,0 +1,23 @@
+{
+  "_meta": {
+    "purpose": "4GB VRAM ComfyUI blueprint for Wan 2.1 (1.3B GGUF) Image-to-Video / Text-to-Video B-roll cutaways",
+    "launch_flags": "python main.py --lowvram --force-fp16",
+    "required_custom_nodes": [
+      "ComfyUI-GGUF (city96)",
+      "ComfyUI-WanVideoWrapper (kijai)"
+    ],
+    "models": {
+      "wan_1_3b_gguf": "wan2.1-t2v-1.3b-Q4_K_M.gguf -> ComfyUI/models/diffusion_models/",
+      "vae": "wan_2.1_vae.safetensors -> ComfyUI/models/vae/",
+      "text_encoder": "umt5_xxl_fp8_e4m3fn_scaled.safetensors (offload to CPU on 4GB VRAM)"
+    },
+    "safe_4gb_settings": {
+      "width": 832,
+      "height": 480,
+      "frames": 65,
+      "fps": 16,
+      "steps": 20,
+      "notes": "Keep frames <= 81 at 480p on GTX 1650 4GB; upscale to 1920x1080 in FFmpeg during assembly."
+    }
+  }
+}

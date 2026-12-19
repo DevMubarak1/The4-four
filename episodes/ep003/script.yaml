@@ -1,0 +1,162 @@
+episode: 3
+episode_id: "ep003"
+title: "The Algorithm Knows Too Much"
+hook_title: "We Tested If Our Phones Listen—And Regretted It Immediately"
+logline: "Suspicious that their social feeds are reading their minds, The 4 run a chaotic silent-house experiment to trick the algorithm."
+thumbnail_text: "IT HEARD US?!"
+tomorrow_tease: "Tomorrow on The4(four): Mubz tries waking up at 4 AM for seven days straight."
+tags:
+  - "#The4Four"
+  - "#Algorithm"
+  - "#SocialMedia"
+  - "#AIComedy"
+
+clips:
+  - id: "clip_01"
+    title: "The Silent Experiment Goes Wrong"
+    hook_caption: "Trying to confuse the algorithm with zero context..."
+    line_ids:
+      - "sc01_l01"
+      - "sc01_l02"
+      - "sc01_l03"
+      - "sc01_l04"
+      - "sc01_l05"
+  - id: "clip_02"
+    title: "Bode's Unhinged Search History"
+    hook_caption: "His algorithm isn't spying—it's confused."
+    line_ids:
+      - "sc02_l02"
+      - "sc02_l03"
+      - "sc02_l04"
+      - "sc02_l05"
+      - "sc02_l06"
+
+scenes:
+  - id: "sc01"
+    location: "midnight_hq_living_room"
+    beat: "Cold Open Hook"
+    action: "Everyone sits wearing tin-foil sticky notes over their phone mics while Mubz whispers."
+    visual_prompt: "wide shot living room, four roommates holding phones wrapped in sticky notes whispering nervously"
+    lines:
+      - id: "sc01_l01"
+        speaker: "mubz"
+        emotion: "paranoid"
+        text: "Don't say the word. Write it on a sticky note. Last night I thought about buying a kayak and now my feed is ninety percent paddles."
+        shot_id: "sc01_s01"
+        pause_after_ms: 140
+      - id: "sc01_l02"
+        speaker: "kael"
+        emotion: "deadpan"
+        text: "Mubz, you liked fourteen outdoor survival reels at two in the morning while eating cereal out of a mug."
+        shot_id: "sc01_s02"
+        pause_after_ms: 140
+      - id: "sc01_l03"
+        speaker: "zuri"
+        emotion: "amused"
+        text: "Yeah, it's called retargeting pixels, not telepathy. You literally googled 'affordable kayak near bus stop.'"
+        shot_id: "sc01_s03"
+        pause_after_ms: 140
+      - id: "sc01_l04"
+        speaker: "mubz"
+        emotion: "stubborn"
+        text: "Prove it! Let's run a live experiment. We pick one bizarre item nobody here would ever buy, say it near our phones, and wait one hour."
+        shot_id: "sc01_s04"
+        pause_after_ms: 140
+      - id: "sc01_l05"
+        speaker: "bode"
+        emotion: "excited"
+        text: "Ooh! Pick inflatable medieval armor! Wait—no, I already ordered that on Tuesday, pick something weirder!"
+        shot_id: "sc01_s05"
+        pause_after_ms: 350
+
+  - id: "sc02"
+    location: "corner_cafe"
+    beat: "Act 1 & 2 — The Decoy Word"
+    action: "They whisper 'industrial cheese slicer' near the table phones at Corner Cafe."
+    visual_prompt: "corner cafe booth, four roommates leaning in toward phones on table saying bizarre phrases"
+    lines:
+      - id: "sc02_l01"
+        speaker: "kael"
+        emotion: "reluctant"
+        text: "Fine. Decoy phrase locked: industrial alpine horn. Zero search history. Nobody type it, nobody spell it."
+        shot_id: "sc02_s01"
+        pause_after_ms: 140
+      - id: "sc02_l02"
+        speaker: "bode"
+        emotion: "loud"
+        text: "HELLO PHONE! I SURE DO LOVE GIANT WOODEN ALPINE HORNS FOR MY DAILY COMMUTE! THANK YOU!"
+        shot_id: "sc02_s02"
+        pause_after_ms: 140
+      - id: "sc02_l03"
+        speaker: "zuri"
+        emotion: "embarrassed"
+        text: "Bode, the barista just called security. You don't have to scream at your charging port."
+        shot_id: "sc02_s03"
+        pause_after_ms: 140
+      - id: "sc02_l04"
+        speaker: "bode"
+        emotion: "curious"
+        text: "Wait—let me check my feed already! Oh! Look! No horns yet, just... forty videos of goats wearing tiny sweaters."
+        shot_id: "sc02_s04"
+        pause_after_ms: 140
+      - id: "sc02_l05"
+        speaker: "kael"
+        emotion: "baffled"
+        text: "Why is your feed literally only goats in knitwear and hydraulic press clips?"
+        shot_id: "sc02_s05"
+        pause_after_ms: 140
+      - id: "sc02_l06"
+        speaker: "bode"
+        emotion: "proud"
+        text: "Because I refuse to waste a single swipe on negativity, Kael. Goats bring peace."
+        shot_id: "sc02_s06"
+        pause_after_ms: 350
+
+  - id: "sc03"
+    location: "midnight_hq_living_room"
+    beat: "Act 3 — The Twist & Tomorrow Hook"
+    action: "One hour later, Kael opens his feed and freezes."
+    visual_prompt: "apartment living room, Kael staring wide-eyed at glowing phone screen while others crowd behind"
+    lines:
+      - id: "sc03_l01"
+        speaker: "kael"
+        emotion: "stunned"
+        text: "Hold everything. Nobody move. Refresh your feeds right now."
+        shot_id: "sc03_s01"
+        pause_after_ms: 140
+      - id: "sc03_l02"
+        speaker: "mubz"
+        emotion: "triumphant"
+        text: "Ha! I knew it! Did an alpine horn ad pop up? Tell me I just broke the matrix!"
+        shot_id: "sc03_s02"
+        pause_after_ms: 140
+      - id: "sc03_l03"
+        speaker: "kael"
+        emotion: "horrified"
+        text: "Not an ad. It's a tutorial titled 'How to Explain a Fifteen-Foot Horn to Your Landlord'—posted two minutes ago."
+        shot_id: "sc03_s03"
+        pause_after_ms: 140
+      - id: "sc03_l04"
+        speaker: "zuri"
+        emotion: "laughing"
+        text: "Wait a second... look at the username on that video. It's our barista from Corner Cafe! He overheard Bode screaming!"
+        shot_id: "sc03_s04"
+        pause_after_ms: 150
+      - id: "sc03_l05"
+        speaker: "bode"
+        emotion: "delighted"
+        text: "Whoa, we made a local creator go viral! And I think he posted a link to buy one!"
+        shot_id: "sc03_s05"
+        pause_after_ms: 140
+      - id: "sc03_l06"
+        speaker: "mubz"
+        emotion: "motivated"
+        text: "Wait—if a barista got ten thousand views from our nonsense, what happens if we copy those four-AM hustle routines tomorrow?"
+        shot_id: "sc03_s06"
+        pause_after_ms: 140
+      - id: "sc03_l07"
+        speaker: "kael"
+        emotion: "deadpan"
+        text: "I don't wake up at four AM for money, peace, or horns. See you tomorrow on The Four."
+        shot_id: "sc03_s07"
+        pause_after_ms: 400

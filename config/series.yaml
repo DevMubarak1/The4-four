@@ -1,0 +1,71 @@
+series:
+  name: "The4(four)"
+  tagline: "Four roommates. One daily bad idea. Zero chill before midnight."
+  season: 1
+  cadence: "daily"
+  target_daily_duration_sec:
+    min: 300   # 5 min
+    ideal: 420 # 7 min
+    max: 900   # 15 min
+  word_count_target:
+    min: 750
+    max: 1400
+
+audio:
+  sample_rate: 24000
+  default_pause_ms: 160
+  scene_transition_pause_ms: 420
+  loudnorm_target_i: -14.0
+  bgm_volume_db: -24.0
+  kokoro_model_path: "models/kokoro-v1.0.onnx"
+  kokoro_voices_path: "models/voices-v1.0.bin"
+
+video:
+  fps: 30
+  horizontal:
+    width: 1920
+    height: 1080
+    crf: 20
+    preset: "medium"
+  vertical:
+    width: 1080
+    height: 1920
+    crf: 20
+    preset: "medium"
+  caption_style:
+    font_name: "Arial"
+    horizontal_font_size: 46
+    vertical_font_size: 68
+    primary_color: "&H00FFFFFF"
+    highlight_color: "&H0000D4FF"
+    outline_color: "&H00101010"
+
+platforms:
+  youtube:
+    title_suffix: "| The4(four) S1"
+    playlist: "The4(four) — Season 1 (Daily Episodes)"
+    ai_disclosure_required: true
+    default_hashtags:
+      - "#The4"
+      - "#The4Four"
+      - "#AIComedy"
+      - "#AnimatedSeries"
+  facebook:
+    native_upload: true
+    ai_disclosure_required: true
+    first_3s_captions: true
+    default_hashtags:
+      - "#The4Four"
+      - "#DailyEpisodes"
+      - "#AISitcom"
+  tiktok:
+    clips_per_episode_min: 2
+    clips_per_episode_max: 3
+    clip_duration_sec_min: 25
+    clip_duration_sec_max: 90
+    ai_disclosure_required: true
+    default_hashtags:
+      - "#the4four"
+      - "#aicomedy"
+      - "#storytime"
+      - "#roommates"
