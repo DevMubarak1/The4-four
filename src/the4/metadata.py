@@ -35,6 +35,12 @@ def generate_platform_metadata(
         chapter_lines = [f"{_format_mmss(ts)} - {label}" for label, ts in scene_timestamps]
         chapters = "\nChapters:\n" + "\n".join(chapter_lines) + "\n"
 
+    tomorrow_line = (
+        script.tomorrow_tease
+        if script.tomorrow_tease.lower().startswith("tomorrow")
+        else f"Tomorrow: {script.tomorrow_tease}"
+    ) if script.tomorrow_tease else ""
+
     # 1. YouTube
     suffix = yt_cfg.get("title_suffix", "| The4(four)")
     yt_title = f"{script.hook_title} {suffix} Ep. {script.episode:02d}"
@@ -48,7 +54,7 @@ def generate_platform_metadata(
             script.logline,
             chapters.rstrip(),
             "",
-            f"Tomorrow: {script.tomorrow_tease}" if script.tomorrow_tease else "",
+            tomorrow_line,
             "",
             "Meet The 4: Mubz (Schemer) • Kael (Skeptic) • Zuri (Fixer) • Bode (Wildcard)",
             "",
@@ -70,7 +76,7 @@ def generate_platform_metadata(
             f"{script.logline}",
             "",
             "Which one of The 4 is right here — Mubz, Kael, Zuri, or Bode? Drop your vote below.",
-            f"Tomorrow: {script.tomorrow_tease}" if script.tomorrow_tease else "",
+            tomorrow_line,
             "",
             fb_tags,
         ]
